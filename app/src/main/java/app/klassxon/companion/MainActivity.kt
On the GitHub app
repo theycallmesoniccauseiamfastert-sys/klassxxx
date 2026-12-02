@@ -1,0 +1,77 @@
+
+package app.klassxon.companion
+
+import android.app.Activity
+import android.os.Bundle
+import android.graphics.Color
+import android.view.Gravity
+import android.widget.LinearLayout
+import android.widget.TextView
+
+class MainActivity : Activity() {
+
+    private val bg = Color.rgb(12, 13, 19)
+    private val panel = Color.rgb(25, 27, 37)
+    private val accent = Color.rgb(150, 95, 255)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(24, 40, 24, 24)
+            setBackgroundColor(bg)
+        }
+
+        fun addText(
+            value: String,
+            size: Float,
+            color: Int,
+            bold: Boolean = false
+        ) {
+            root.addView(TextView(this).apply {
+                text = value
+                textSize = size
+                setTextColor(color)
+                if (bold) setTypeface(null, 1)
+                setPadding(0, 12, 0, 12)
+            })
+        }
+
+        addText("KLASSXON", 30f, accent, true)
+        addText("YOUR GAME COMPANION", 12f, Color.LTGRAY)
+        addText("Welcome back, Player", 23f, Color.WHITE, true)
+
+        val features = listOf(
+            "PLAYER PROFILE",
+            "SKIN LOOKBOOK",
+            "QUEST CHECKLIST",
+            "LOOT TRACKER",
+            "BUILD PRESETS",
+            "BOSS TIMER",
+            "SESSION NOTES"
+        )
+
+        features.forEach { feature ->
+            val card = TextView(this).apply {
+                text = "  $feature     ›"
+                textSize = 16f
+                setTextColor(Color.WHITE)
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(18, 22, 18, 22)
+                setBackgroundColor(panel)
+            }
+
+            val params = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            params.setMargins(0, 8, 0, 8)
+            root.addView(card, params)
+        }
+
+        addText("KLASSXON COMPANION  •  VERSION 1.0", 10f, Color.GRAY)
+
+        setContentView(root)
+    }
+}
